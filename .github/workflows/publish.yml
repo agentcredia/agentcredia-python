@@ -1,0 +1,87 @@
+# Publishes agentcredia, the Python SDK, from the public repository
+# agentcredia/agentcredia-python (D158, D189). Kept in the AgentCredia app
+# repository under tooling/publish/agentcredia-python/ and written into the
+# public repository by the copy-out; it is not a workflow of the app
+# repository and runs nowhere there.
+#
+# PyPI's trusted publishing (OIDC): no PyPI token is stored anywhere. The
+# trusted publisher registered on pypi.org for the project names the owner
+# (agentcredia), the repository (agentcredia-python), this file (publish.yml)
+# and the environment (pypi). The publish action uploads the files' attestations
+# with them.
+#
+# Each action is pinned to a commit hash (plan 10 F4; read 16 December 2026).
+
+name: Publish agentcredia
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+
+      - name: The tag, the version and the licence
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml | head -1)"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "The tag ${GITHUB_REF_NAME} is not v${version}." >&2
+            exit 1
+          fi
+          if ! grep -q "^SDK_VERSION = \"${version}\"$" src/agentcredia/client.py; then
+            echo "SDK_VERSION is not ${version}." >&2
+            exit 1
+          fi
+          if grep -q 'COPYRIGHT-HOLDER-PENDING' LICENSE; then
+            echo "The licence's copyright line is still a gap." >&2
+            exit 1
+          fi
+
+      - name: Build the wheel and the source distribution
+        run: uv build --python 3.11
+
+      # A wheel that left out a data file could not be imported once installed
+      # (plan 10 E1), so the built wheel is installed alone and imported.
+      - name: The wheel installs and imports
+        run: |
+          uv venv --python 3.11 /tmp/check
+          uv pip install --python /tmp/check/bin/python dist/*.whl
+          cd /tmp && /tmp/check/bin/python -c "import agentcredia; from agentcredia.client import SDK_VERSION; print(SDK_VERSION)"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish, with attestations
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

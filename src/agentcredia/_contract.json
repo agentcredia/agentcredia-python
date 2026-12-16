@@ -1,0 +1,421 @@
+{
+  "$comment": "Generated from packages/contract by `pnpm --filter @agentcredia/contract python:constants` (plan 07 G4). Do not edit: the contract suite fails when this file is not current.",
+  "urls": {
+    "collector": "https://ingest.agentcredia.com",
+    "actor": "https://actor.agentcredia.com",
+    "api": "https://api.agentcredia.com"
+  },
+  "paths": {
+    "events": "/v1/events",
+    "decision": "/v1/decision",
+    "tokenKeys": "/v1/token-keys",
+    "result": "/v1/result",
+    "policyCopy": "/v1/policy-copy",
+    "reviewStatus": "/v1/reviews",
+    "decisionReports": "/v1/decision/reports",
+    "visitorDeletions": "/v1/visitors/deletions"
+  },
+  "keys": {
+    "prefixes": {
+      "public": "ac_pk_",
+      "secret": "ac_sk_"
+    },
+    "bodyLength": 32,
+    "bodyAlphabet": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+    "secretEnvVar": "AGENTCREDIA_SECRET_KEY",
+    "sourceEnvVar": "AGENTCREDIA_SOURCE_KEY",
+    "publicKeyField": "publicKey",
+    "authScheme": "Bearer"
+  },
+  "envelope": {
+    "version": 1,
+    "limits": {
+      "maxEvents": 100,
+      "maxBatchBytes": 204800,
+      "maxRouteLength": 2048,
+      "maxFactsBytes": 16384,
+      "maxFactKeyLength": 64,
+      "maxFactStringLength": 1024,
+      "maxFactArrayItems": 100,
+      "maxFactDepth": 4
+    },
+    "timePattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?(Z|[+-]\\d{2}:\\d{2})$",
+    "environments": ["production", "staging", "development"],
+    "retryableStatuses": [429, 502, 503, 504],
+    "retryableRejections": ["rate_limited", "unavailable"],
+    "retryAfterHeader": "retry-after",
+    "senderHeader": "agentcredia-sender"
+  },
+  "result": {
+    "classes": ["human", "human_ai", "agent", "crawler", "unassigned"],
+    "automatedClasses": ["agent", "crawler"],
+    "bases": ["verified", "declared", "inferred", "unknown"],
+    "levels": ["high", "medium", "low"],
+    "leveledClasses": ["human", "human_ai"],
+    "unassignedReasons": [
+      "conflict",
+      "could_not_assess",
+      "tells_explained",
+      "person_below_minimum",
+      "below_minimum",
+      "unrecognised_declaration",
+      "nothing_observed"
+    ],
+    "agentKinds": [
+      "user_fetcher",
+      "cloud_browser_agent",
+      "device_browser_agent",
+      "coding_agent",
+      "framework_client",
+      "scraper",
+      "training_crawler",
+      "search_crawler",
+      "seo_tool",
+      "monitor",
+      "scanner",
+      "other_crawler",
+      "classic_automation"
+    ],
+    "agentCategories": [
+      "advertising_and_marketing",
+      "aggregator",
+      "ai_agent",
+      "ai_assistant",
+      "ai_browser",
+      "ai_crawler",
+      "ai_search",
+      "browser_automation",
+      "ecommerce",
+      "monitoring_and_analytics",
+      "other",
+      "scraping",
+      "search_engine_crawler",
+      "security",
+      "search_engine_optimization"
+    ],
+    "agentNameBases": ["verified", "declared", "withheld"],
+    "actions": ["allow", "adapt", "challenge", "review", "rate_limit", "block"],
+    "versionStamps": ["engine", "rule_set", "agent_list"],
+    "factTiers": ["verified", "declared", "inferred"],
+    "reasonCodePrefix": "rule.",
+    "codeMaxLength": 64,
+    "codeShape": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){2,}$",
+    "retiredCodes": []
+  },
+  "policy": {
+    "states": ["observe", "preview", "enforce"],
+    "conditionBases": ["verified", "declared", "inferred", "unknown", "borrowed"],
+    "resultFields": [
+      "class",
+      "basis",
+      "unassigned_reason",
+      "agent",
+      "agent_kind",
+      "agent_name_basis",
+      "agent_named",
+      "challenge_passed",
+      "agent_category",
+      "level"
+    ],
+    "routeFields": ["route", "route_kind", "method", "source", "sensitive"],
+    "routeKinds": ["page", "endpoint"],
+    "httpMethods": ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    "operators": ["equals", "in"],
+    "reviewExpiryOutcomes": ["proceed", "refuse"],
+    "reviewExpiryMinMinutes": 1,
+    "reviewExpiryMaxMinutes": 10080,
+    "rateLimitMinPerMinute": 1,
+    "rateLimitMaxPerMinute": 100000,
+    "nameMaxLength": 120,
+    "maxRules": 20,
+    "maxConditions": 10,
+    "conditionMaxValues": 50,
+    "routeMaxLength": 2048,
+    "idPattern": "^[A-Za-z0-9._-]{1,100}$",
+    "errors": [
+      "policy.not_an_object",
+      "policy.unknown_field",
+      "policy.missing_field",
+      "policy.bad_name",
+      "policy.bad_state",
+      "policy.unknown_condition_field",
+      "policy.comparison",
+      "policy.bad_condition_value",
+      "policy.human_condition",
+      "policy.result_field_in_where",
+      "policy.route_field_in_rule",
+      "policy.unknown_action",
+      "policy.bad_rate",
+      "policy.review_incomplete",
+      "policy.bad_count",
+      "policy.duplicate_rule",
+      "policy.block_on_inferred_human_ai",
+      "policy.bad_read_borrowed",
+      "route.bad_route",
+      "route.bad_timeout",
+      "route.bad_fallback"
+    ],
+    "failureModes": ["proceed", "fallback"],
+    "fallbacks": ["challenge", "rate_limit", "unavailable"],
+    "retryAfterMinSeconds": 1,
+    "retryAfterMaxSeconds": 3600,
+    "timeoutDefaultMs": 200,
+    "timeoutMinMs": 10,
+    "timeoutMaxMs": 2000
+  },
+  "policyCopy": {
+    "sourceParam": "publicKey",
+    "pollSeconds": 30,
+    "timeoutMs": 5000,
+    "statuses": ["active", "paused", "not_enforcing"],
+    "versionPattern": "^[0-9a-f]{16,64}$",
+    "maxPolicies": 200,
+    "maxRoutes": 2000,
+    "maxKeySets": 500
+  },
+  "decision": {
+    "requestVersion": 1,
+    "statuses": ["decided", "paused", "not_enforcing"],
+    "actions": ["allow", "adapt", "challenge", "review", "rate_limit", "block", "unavailable"],
+    "textMaxLength": 64,
+    "idPattern": "^[A-Za-z0-9_-]{16,64}$",
+    "memoryStoreMaxEntries": 10000,
+    "storeTimeoutMs": 50,
+    "rateLimitRetryAfterSeconds": 60,
+    "unavailableRetryAfterSeconds": 30,
+    "webBotAuthTag": "web-bot-auth"
+  },
+  "signature": {
+    "outcomes": ["verified", "invalid", "unverified"],
+    "invalidReasons": [
+      "malformed",
+      "no_signature_for_label",
+      "no_signature_agent",
+      "signature_agent_not_https",
+      "missing_created",
+      "missing_expires",
+      "authority_not_covered",
+      "signature_agent_not_covered",
+      "covered_component_missing",
+      "unsupported_component",
+      "unsupported_algorithm",
+      "algorithm_mismatch",
+      "test_key",
+      "signature_mismatch",
+      "created_in_future",
+      "expired",
+      "past_accepted_lifetime",
+      "content_digest_mismatch"
+    ],
+    "unverifiedReasons": ["key_set_unknown", "keyid_not_in_key_set"],
+    "tag": "web-bot-auth",
+    "keyDirectoryPath": "/.well-known/http-message-signatures-directory",
+    "maxLifetimeSeconds": 86400,
+    "clockSkewSeconds": 60
+  },
+  "noDecision": {
+    "factsKey": "noDecision",
+    "reasons": ["timeout", "unavailable", "refused", "unreadable"],
+    "idPattern": "^nod_[0-9a-f]{32}$"
+  },
+  "heldDecision": {
+    "factsKey": "heldDecision",
+    "actions": ["allow", "adapt", "challenge", "rate_limit", "block"],
+    "idPattern": "^hld_[0-9a-f]{32}$"
+  },
+  "decisionReports": {
+    "kinds": ["applied", "not_applied", "challenge"],
+    "challengeOutcomes": ["passed", "failed", "abandoned"],
+    "max": 100,
+    "maxBytes": 16384,
+    "queueMax": 1000,
+    "intervalMs": 5000,
+    "sendTimeoutMs": 5000
+  },
+  "review": {
+    "states": ["waiting", "approved", "refused", "expired"],
+    "pollSeconds": 5
+  },
+  "token": {
+    "version": "r1",
+    "signatureBytes": 64,
+    "lifetimeSeconds": 300,
+    "clockSkewSeconds": 60,
+    "maxLength": 1024,
+    "maxReasons": 4,
+    "keyIdPattern": "^[A-Za-z0-9._-]{1,32}$",
+    "companyIdPattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+    "agentEntryIdPattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+    "ruleSetVersionPattern": "^\\d{4}-\\d{2}-\\d{2}\\.\\d{1,3}$",
+    "sourceKeyCodeBytes": 16,
+    "sourceKeyCodePattern": "^[A-Za-z0-9_-]{22}$",
+    "keySetMaxKeys": 2,
+    "factsKey": "token"
+  },
+  "session": {
+    "cookie": "ac_session",
+    "tokenCookie": "ac_token",
+    "idleMinutes": 30,
+    "senderIdPattern": "^[A-Za-z0-9_-]{16,64}$",
+    "senderIdMaxLength": 64
+  },
+  "customer": {
+    "factsKey": "customer",
+    "requestIdPattern": "^[A-Za-z0-9._:-]{1,128}$",
+    "idMaxLength": 512,
+    "secretMinLength": 32
+  },
+  "declaration": {
+    "factsKey": "declaration",
+    "by": ["customer_app"],
+    "featurePattern": "^[A-Za-z0-9 ._-]{1,64}$"
+  },
+  "speculative": {
+    "factsKey": "speculative",
+    "marks": ["next_router_prefetch", "next_router_segment_prefetch", "sec_purpose_prefetch"],
+    "headers": {
+      "next_router_prefetch": "next-router-prefetch",
+      "next_router_segment_prefetch": "next-router-segment-prefetch",
+      "sec_purpose_prefetch": "sec-purpose"
+    },
+    "secPurposePrefetch": "prefetch",
+    "method": "GET"
+  },
+  "namedHeaders": {
+    "factsKey": "namedHeaders",
+    "headers": [
+      {
+        "sends": "value",
+        "name": "from"
+      },
+      {
+        "name": "x-datadog-origin",
+        "sends": "value"
+      },
+      {
+        "name": "x-requested-by",
+        "sends": "value"
+      },
+      {
+        "name": "x-lightcrawl-crawler",
+        "sends": "value"
+      },
+      {
+        "name": "x-shieldmarc-probe",
+        "sends": "value"
+      },
+      {
+        "name": "x-site-qwality-check",
+        "sends": "value"
+      },
+      {
+        "name": "x-gt-real-user-agent",
+        "sends": "presence"
+      },
+      {
+        "name": "x-gt-clientip",
+        "sends": "presence"
+      },
+      {
+        "name": "x-infranest-check",
+        "sends": "presence"
+      },
+      {
+        "name": "x-kpikit-probe",
+        "sends": "presence"
+      },
+      {
+        "name": "x-sentinel-about",
+        "sends": "presence"
+      },
+      {
+        "name": "x-sentinel-abuse",
+        "sends": "presence"
+      },
+      {
+        "name": "x-sentinel-signature",
+        "sends": "presence"
+      }
+    ],
+    "valueMax": 300
+  },
+  "testLink": {
+    "factsKey": "testLink",
+    "param": "ac_link",
+    "idPattern": "^tl_[a-z0-9]{24}$"
+  },
+  "network": {
+    "platform": "python",
+    "checkHeaders": [
+      "user-agent",
+      "accept",
+      "sec-ch-ua",
+      "signature",
+      "signature-input",
+      "signature-agent"
+    ],
+    "forwardingHeaders": [
+      "forwarded",
+      "x-forwarded-for",
+      "x-real-ip",
+      "true-client-ip",
+      "cf-connecting-ip",
+      "fastly-client-ip",
+      "x-nf-client-connection-ip",
+      "x-vercel-forwarded-for",
+      "x-client-ip",
+      "x-cluster-client-ip"
+    ],
+    "generatedSdkHeaderPrefix": "x-stainless-",
+    "credentialHeaderPattern": "(authorization|cookie|api[-_]?key|token|secret|passw(or)?d|session|credential|^auth|-auth|auth-|jwt|assertion|oidc|principal|remote-user|forwarded-(email|user|preferred-username|groups))",
+    "networkFactsKey": "network",
+    "requestHeadersKey": "headers",
+    "requestFactsKey": "request",
+    "callerFactsKey": "caller"
+  },
+  "browserHeaders": {
+    "factsKey": "browserHeaders",
+    "headers": [
+      "sec-fetch-site",
+      "sec-fetch-mode",
+      "sec-fetch-dest",
+      "upgrade-insecure-requests",
+      "accept-language"
+    ],
+    "languageMaxLength": 35,
+    "tagServedKey": "tagServed"
+  },
+  "senderCounts": {
+    "field": "senderCounts",
+    "dropReasons": ["queue_full", "too_large", "invalid", "send_failed", "refused", "paused"],
+    "max": 1000000000,
+    "namePattern": "^[A-Za-z0-9._+-]{1,40}\\/[A-Za-z0-9._+-]{1,20}$",
+    "decisionErrorsField": "decisionErrors",
+    "excludedField": "excluded",
+    "excludedCode": "excluded",
+    "heldField": "held",
+    "heldAgentsField": "heldAgents",
+    "heldAgentsMax": 20,
+    "heldUserAgentMax": 256,
+    "heldAgentsTracked": 100,
+    "heldKeptField": "heldKept"
+  },
+  "tagPath": {
+    "senderHeader": "agentcredia-sender",
+    "senderTag": "tag",
+    "networkHeader": "agentcredia-network",
+    "networkHeaderMaxLength": 4096,
+    "tokenClearPath": "/v1/clear-token",
+    "clearedTokenCookie": "ac_token=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax",
+    "tagCookiePrefix": "ac_",
+    "userAgentReadMaxLength": 512,
+    "secChUaHeader": "sec-ch-ua",
+    "brandsReadMaxLength": 512
+  },
+  "visitorDeletion": {
+    "kinds": ["account", "customer_session", "tag_session"],
+    "states": ["queued", "running", "done", "failed"],
+    "valuePattern": "^[A-Za-z0-9_-]{16,200}$"
+  },
+  "controlCharacters": "[\\u0000-\\u001f\\u007f-\\u009f]"
+}

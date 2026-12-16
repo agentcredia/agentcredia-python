@@ -1,0 +1,46 @@
+[project]
+name = "agentcredia"
+version = "0.1.0"
+description = "Proof of Actor's server SDK for Python: sends each chosen request's facts to AgentCredia in the background, and decides an enforcing route by your policies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+# One runtime dependency (D189): the token's Ed25519 signature. No upper pin.
+dependencies = ["cryptography>=42"]
+
+[dependency-groups]
+# For the tests and the sample only (D189); never installed with the package.
+dev = [
+    "pytest>=8",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "httpx>=0.27",
+    "flask>=3",
+    "django>=5",
+]
+
+[build-system]
+# The backend a build falls back to when none is named, now named, so that the
+# wheel carries the package's data files (plan 10 E1: a wheel built with no
+# setting left out _contract.json and could not be imported).
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+# Every file of the package that is not a module. tests/test_packaging.py holds the list to the folder.
+agentcredia = ["_contract.json", "py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
+
+[project.urls]
+Homepage = "https://www.agentcredia.com"
+Documentation = "https://docs.agentcredia.com"
+Repository = "https://github.com/agentcredia/agentcredia-python"
