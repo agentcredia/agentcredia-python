@@ -45,7 +45,7 @@ Installing it changes nothing in your app. It observes first, and your policies 
 
 | Actor class    | What it means                                                                                                                               |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Human**      | The evidence fits a person using a browser, with no sign of automation. A level (High, Medium or Low) names the kind of evidence.           |
+| **Human**      | The evidence fits a person using a browser, with no sign of automation.                                                                     |
 | **Human + AI** | AI assistance was declared, or detected by an integration that can observe it.                                                              |
 | **Agent**      | Automated or AI agent traffic, backed by a verified identity or a clearly labeled inference.                                                |
 | **Crawler**    | A named client collecting or checking pages on its operator's schedule: a search crawler, an AI training crawler, an SEO tool or a monitor. |
