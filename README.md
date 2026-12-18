@@ -27,30 +27,31 @@
   <a href="https://discord.gg/ZsAqmjP6Yv"><strong>Discord</strong></a>
 </p>
 
-`agentcredia` is the Python server SDK for **Proof of Actor by AgentCredia**. Add it to a FastAPI, Flask or Django app (or any ASGI or WSGI app) and see which requests come from people, people working with AI, AI agents and bots, with the evidence behind each result. Then decide, route by route, what your app does about it. Proof of Actor is in **Public Beta** with self-serve signup and a free plan.
+`agentcredia` is the Python server SDK for **Proof of Actor by AgentCredia**. Add it to a FastAPI, Flask or Django app (or any ASGI or WSGI app) and see which requests come from people, people working with AI, AI agents, crawlers and bots, with the evidence behind each result. Then decide, route by route, what your app does about it. Proof of Actor is in **Public Beta** with self-serve signup and a free plan.
 
 ## What is AgentCredia?
 
 AgentCredia builds **Proof of Actor**, actor intelligence for SaaS apps, websites, APIs and MCP servers. Your app already serves people, people working with AI assistants and autonomous AI agents through the same pages, endpoints and tools. A login tells you which account is signed in. It does not tell you who, or what, is acting right now.
 
-Proof of Actor classifies each interaction from the evidence available, shows you that evidence, and lets your own code decide what happens next:
+Proof of Actor classifies each interaction into one of five classes from the evidence available, shows you that evidence, and lets your own code decide what happens next:
 
 - **Detect.** Gather actor signals from your server, your pages and verified agent identities, such as a request signature that validates against a published key ([Web Bot Auth](https://datatracker.ietf.org/wg/webbotauth/documents/), HTTP Message Signatures).
-- **Understand.** See human, AI-assisted, AI agent and Unassigned traffic by route, workflow and time, with the evidence behind every result.
+- **Understand.** See human, AI-assisted, AI agent, crawler and Unassigned traffic by route, workflow and time, with the evidence behind every result.
 - **Route.** Write per-route policies (allow, adapt, challenge, review or rate-limit), preview them on real traffic, and enforce only when your team confirms.
 
 Installing it changes nothing in your app. It observes first, and your policies act only on the routes you choose.
 
-## Who is using your app? Four answers, each with its evidence
+## Who is using your app? Five answers, each with its evidence
 
-| Actor class    | What it means                                                                                                      |
-| -------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **Human**      | Input of the kinds a person produces was observed, in at least two independent ways, with no evidence of an agent. |
-| **Human + AI** | AI assistance was declared, or detected by an integration that can observe it.                                     |
-| **Agent**      | Automated or AI agent traffic, backed by a verified identity or a clearly labeled inference.                       |
-| **Unassigned** | The evidence does not support a class, so none is guessed. Unassigned is a result, not a suspicion.                |
+| Actor class    | What it means                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Human**      | The evidence fits a person using a browser, with no sign of automation. A level (High, Medium or Low) names the kind of evidence.           |
+| **Human + AI** | AI assistance was declared, or detected by an integration that can observe it.                                                              |
+| **Agent**      | Automated or AI agent traffic, backed by a verified identity or a clearly labeled inference.                                                |
+| **Crawler**    | A named client collecting or checking pages on its operator's schedule: a search crawler, an AI training crawler, an SEO tool or a monitor. |
+| **Unassigned** | The evidence does not support a class, so none is guessed. Unassigned is a result, not a suspicion.                                         |
 
-Every result also names its **evidence basis**: _Verified_ (a check passed, and the result names it), _Declared_ (the actor or your app said so) or _Inferred_ (drawn from behavior and context). You always know how much a result rests on. More on [how it works](https://www.agentcredia.com/how-it-works/) and on [evidence and limits](https://www.agentcredia.com/evidence-and-limits/).
+Every result also names its **evidence basis**: _Verified_ (a check passed, and the result names it), _Declared_ (the actor or your app said so) or _Inferred_ (drawn from behavior and context). You always know how much a result rests on. More on [how it works](https://docs.agentcredia.com/docs/how-it-works) and on [what a result says](https://docs.agentcredia.com/docs/what-a-result-says).
 
 ## Built for the teams that run the app
 
