@@ -410,7 +410,38 @@
     "tagCookiePrefix": "ac_",
     "userAgentReadMaxLength": 512,
     "secChUaHeader": "sec-ch-ua",
-    "brandsReadMaxLength": 512
+    "brandsReadMaxLength": 512,
+    "forwarderHeader": "agentcredia-forwarder",
+    "forwarderName": "sdk-python",
+    "files": {
+      "origin": "https://cdn.agentcredia.com",
+      "folder": "/tag",
+      "names": ["actor.js", "actor-deferred.js", "actor-debug.js"],
+      "versionPattern": "^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}$",
+      "cacheControl": "public, max-age=31536000, immutable",
+      "contentType": "text/javascript; charset=utf-8",
+      "versionsHeld": 4,
+      "maxBytes": 262144
+    },
+    "element": {
+      "release": "0.1.1",
+      "integrity": "sha384-M4mCby8fLqwto5/rJpccK4HzkCdEuQef6l4bT35LeKziLYgq0PTCI+XbuUd6aaZh",
+      "script": "actor.js",
+      "attributes": {
+        "key": "data-key",
+        "env": "data-env",
+        "mode": "data-mode",
+        "collector": "data-collector",
+        "actor": "data-actor",
+        "debug": "data-debug",
+        "actions": "data-actions",
+        "linkAddress": "data-link-address"
+      },
+      "modes": ["protection", "measurement"],
+      "actions": ["auto", "named", "off"],
+      "linkAddresses": ["path", "full"],
+      "sourceKeyEnvVar": "AGENTCREDIA_SOURCE_KEY"
+    }
   },
   "visitorDeletion": {
     "kinds": ["account", "customer_session", "tag_session"],

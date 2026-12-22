@@ -46,6 +46,8 @@ class Config:
     decision_reports_url: str
     visitor_deletions_url: str = ""
     result_url: str = ""
+    # The origin the tag's files are fetched from, for ``tag_path`` (plan 38 C2).
+    tag_files_origin: str = ""
 
     def __repr__(self) -> str:  # never a key in a log line or a traceback
         return f"Config(environment={self.environment!r}, events_url={self.events_url!r})"
@@ -85,6 +87,7 @@ def resolve_config(
     endpoint: str | None = None,
     actor_endpoint: str | None = None,
     api_endpoint: str | None = None,
+    tag_endpoint: str | None = None,
     env: Mapping[str, str] | None = None,
 ) -> Config:
     """The configuration, or ``AgentCrediaConfigError`` naming what is wrong (never a key's value)."""
@@ -96,6 +99,7 @@ def resolve_config(
     collector = _origin(endpoint or K.URLS["collector"], "endpoint")
     actor = _origin(actor_endpoint or K.URLS["actor"], "actor_endpoint")
     api = _origin(api_endpoint or K.URLS["api"], "api_endpoint")
+    tag = _origin(tag_endpoint or K.TAG_PATH["files"]["origin"], "tag_endpoint")
     p = K.PATHS
     return Config(
         secret_key=secret,
@@ -109,4 +113,5 @@ def resolve_config(
         decision_reports_url=f"{actor}{p['decisionReports']}",
         visitor_deletions_url=f"{api}{p['visitorDeletions']}",
         result_url=f"{actor}{p['result']}",
+        tag_files_origin=tag,
     )

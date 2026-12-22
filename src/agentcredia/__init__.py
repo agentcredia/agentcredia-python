@@ -11,6 +11,7 @@ from .client import SDK_NAME, SDK_VERSION, Client, RouteDecision
 from .config import AgentCrediaConfigError
 from .request import Incoming
 from .store import MemoryStore, RateLimitAnswer, Store, async_redis_store, rate_limit, redis_store
+from .tag_element import tag_script
 
 __all__ = [
     "ActionResponse",
@@ -27,4 +28,5 @@ __all__ = [
     "rate_limit",
     "redis_store",
     "response_for",
+    "tag_script",
 ]

@@ -63,7 +63,7 @@ from .tag import TagCookieReader, cookie_values
 from .verifier import read_signatures
 
 SDK_NAME = "agentcredia-server-python"
-SDK_VERSION = "0.1.0"
+SDK_VERSION = "0.2.0"
 _SENT_AT_SHAPE = "2000-01-01T00:00:00.000Z"
 _HELD_SECONDS = K.TOKEN["lifetimeSeconds"]
 _P = K.POLICY
@@ -199,6 +199,7 @@ class Client:
         endpoint: str | None = None,
         actor_endpoint: str | None = None,
         api_endpoint: str | None = None,
+        tag_endpoint: str | None = None,
         tag_path: str | None = None,
         routes: Sequence[Any] = (),
         page_requests: bool = True,
@@ -234,6 +235,7 @@ class Client:
             endpoint=endpoint,
             actor_endpoint=actor_endpoint,
             api_endpoint=api_endpoint,
+            tag_endpoint=tag_endpoint,
             env=env,
         )
         if identifier_secret is not None and (
@@ -259,7 +261,13 @@ class Client:
             None
             if tag_path is None
             else TagForwarder(
-                tag_path, self.config.secret_key, self.config.events_url, self.config.result_url, self._transport
+                tag_path,
+                self.config.secret_key,
+                self.config.events_url,
+                self.config.result_url,
+                self._transport,
+                version=SDK_VERSION,
+                tag_files_origin=self.config.tag_files_origin,
             )
         )
         self._now = clock or now_ms
@@ -538,14 +546,12 @@ class Client:
             with self._qlock:
                 size = len(self._queue)
                 with_events = size > 0 and (force or self._queue.has_full_batch())
-            counts = self._counts_report()
+            counts_time = self._closed.is_set() or self._now() - self._last_report_at >= self._counts_interval_ms
+            # On a batch too, at most every so often, and on close (plan 35 I1): a
+            # long-running server's counts lose nothing by waiting the minute.
+            counts = self._counts_report() if counts_time else None
             # Counts alone go out at most every so often, and on close (plan 04 G4).
-            counts_due = (
-                not with_events
-                and force
-                and size == 0
-                and (self._closed.is_set() or self._now() - self._last_report_at >= self._counts_interval_ms)
-            )
+            counts_due = not with_events and force and size == 0 and counts_time
             if not with_events and not (counts_due and counts):
                 return
             if not self._breaker.allows():

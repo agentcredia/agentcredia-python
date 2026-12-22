@@ -316,13 +316,13 @@ An agent that signs its requests (Web Bot Auth) can be checked in your own proce
 
 ### The tag on your own site's path
 
-The browser tag can send to a path on your own site, which this SDK passes on to AgentCredia:
+The browser tag can load from a path on your own site and send to it, and this SDK serves that path:
 
 ```python
 agentcredia = AgentCredia(app, tag_path="/_ac")
 ```
 
-Then load the tag with `data-collector="/_ac"` and `data-actor="/_ac"`. FastAPI and any ASGI app, Flask and any WSGI app, and Django's middleware all serve it, before your own routes. It accepts only a POST from your own pages on `/_ac/v1/events` and `/_ac/v1/result`, with a body no larger than a batch, and passes each one on with headers it sets itself: your secret key, a header that says the send is the browser's, the connection facts it sends for your own requests (so the visitor's address is checked as yours are, when you declare your `proxy` layout), and the browser's `User-Agent`, of which AgentCredia keeps only the browser and system families. It passes on nothing else the browser sent, and none of your cookies but the tag's own (`ac_...`). The result token comes back as an HttpOnly cookie on your site. When a visitor withdraws consent, the tag asks `/_ac/v1/clear-token`, which the SDK answers itself with the cookie expired, passing nothing on. These requests are never reported as your own.
+Then load the tag from `/_ac/tag/<version>/actor.js` with `data-collector="/_ac"` and `data-actor="/_ac"`; any path your site does not use will do. FastAPI and any ASGI app, Flask and any WSGI app, and Django's middleware all serve it, before your own routes. It serves the tag's files at `/_ac/tag/<version>/<file>`, for the tag's own file names only, fetched from AgentCredia's address off the event loop, held in memory and answered unchanged, so the published `integrity` value holds. Of the tag's sends, it accepts only a POST from your own pages on `/_ac/v1/events` and `/_ac/v1/result`, with a body no larger than a batch, and passes each one on with headers it sets itself: your secret key, a header that says the send is the browser's, the connection facts it sends for your own requests (so the visitor's address is checked as yours are, when you declare your `proxy` layout), and the browser's `User-Agent`, of which AgentCredia keeps only the browser and system families. It passes on nothing else the browser sent, and none of your cookies but the tag's own (`ac_...`). The result token comes back as an HttpOnly cookie on your site. When a visitor withdraws consent, the tag asks `/_ac/v1/clear-token`, which the SDK answers itself with the cookie expired, passing nothing on. These requests are never reported as your own.
 
 ### What the SDK counts of itself
 

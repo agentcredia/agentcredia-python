@@ -149,8 +149,10 @@ async def _serve_tag_path(
         headers[name] = f"{headers[name]}, {value}" if name in headers else value
     declared = headers.get("content-length", "")
     too_large = declared.isdigit() and int(declared) > MAX_BODY_BYTES
-    body = None if too_large else await _read_body(receive, MAX_BODY_BYTES)
-    if body is None:
+    if route == "file":
+        # One of the tag's files (plan 38 C2): no body is read; the fetch is off the loop.
+        answer = await asyncio.to_thread(tag_paths.serve_file, scope.get("method", "GET"), scope.get("path"))
+    elif (body := None if too_large else await _read_body(receive, MAX_BODY_BYTES)) is None:
         answer = TagPathAnswer(413)
     else:
         network = client.network(incoming_of(scope))

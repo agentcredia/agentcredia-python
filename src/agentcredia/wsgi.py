@@ -135,6 +135,12 @@ def serve_tag_path_wsgi(
     for key, name in (("CONTENT_TYPE", "content-type"), ("CONTENT_LENGTH", "content-length")):
         if environ.get(key):
             headers[name] = environ[key]
+    if route == "file":
+        # One of the tag's files (plan 38 C2): no body is read.
+        asked = environ.get("SCRIPT_NAME", "") + environ.get("PATH_INFO", "")
+        answer = tag_paths.serve_file(environ.get("REQUEST_METHOD", "GET"), asked)
+        start_response(f"{answer.status} {_phrase(answer.status)}", list(answer.headers))
+        return [answer.body]
     declared = headers.get("content-length", "")
     body: bytes | None
     if declared.isdigit() and int(declared) > MAX_BODY_BYTES:

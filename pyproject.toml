@@ -1,6 +1,6 @@
 [project]
 name = "agentcredia"
-version = "0.1.0"
+version = "0.2.0"
 description = "Proof of Actor's server SDK for Python: sends each chosen request's facts to AgentCredia in the background, and decides an enforcing route by your policies."
 readme = "README.md"
 license = "MIT"

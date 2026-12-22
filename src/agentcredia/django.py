@@ -104,7 +104,10 @@ def _serve_tag_path(client_: Client, tag_paths: Any, route: str, request: HttpRe
 
     headers = {k.lower(): v for k, v in request.headers.items()}
     declared = headers.get("content-length", "")
-    if declared.isdigit() and int(declared) > MAX_BODY_BYTES:
+    if route == "file":
+        # One of the tag's files (plan 38 C2): no body is read.
+        answer = tag_paths.serve_file(request.method or "GET", request.path)
+    elif declared.isdigit() and int(declared) > MAX_BODY_BYTES:
         answer = TagPathAnswer(413)
     else:
         body = request.read(MAX_BODY_BYTES + 1)
